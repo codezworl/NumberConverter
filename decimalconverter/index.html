@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Number System Converter</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 class="title">
+          <span class="title-icon">🔢</span>
+          Universal Number System Converter
+        </h1>
+        <p class="subtitle">Convert between Binary, Octal, Decimal, and Hexadecimal</p>
+      </header>
+
+      <main class="converter">
+        <div class="conversion-selector">
+          <div class="select-group">
+            <label for="from-base" class="select-label">From</label>
+            <select id="from-base" name="from-base" class="base-select">
+              <option value="decimal">Decimal (10)</option>
+              <option value="binary">Binary (2)</option>
+              <option value="octal">Octal (8)</option>
+              <option value="hexadecimal">Hexadecimal (16)</option>
+            </select>
+          </div>
+
+          <div class="arrow-container">
+            <div class="arrow">→</div>
+          </div>
+
+          <div class="select-group">
+            <label for="to-base" class="select-label">To</label>
+            <select id="to-base" name="to-base" class="base-select">
+              <option value="binary">Binary (2)</option>
+              <option value="octal">Octal (8)</option>
+              <option value="decimal">Decimal (10)</option>
+              <option value="hexadecimal">Hexadecimal (16)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <label for="number-input" class="input-label">Enter Number</label>
+          <div class="input-container">
+            <input
+              type="text"
+              id="number-input"
+              class="number-input"
+              placeholder="Enter a number..."
+              autocomplete="off"
+            />
+            <div class="input-hint" id="input-hint">Enter a decimal number</div>
+          </div>
+        </div>
+
+        <button class="convert-btn" id="convert-btn">
+          <span class="btn-text">Convert</span>
+          <span class="btn-icon">⚡</span>
+        </button>
+
+        <div class="result-section" id="result-section">
+          <div class="result-label">Result</div>
+          <div class="result-container">
+            <div class="result-value" id="result">Select conversion type and enter a number</div>
+            <button class="copy-btn" id="copy-btn" style="display: none;">
+              <span class="copy-icon">📋</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="error-message" id="error-message"></div>
+      </main>
+
+      <div class="info-panel">
+        <h3>Number System Guide</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-base">Binary (2)</span>
+            <span class="info-desc">Uses digits 0-1</span>
+          </div>
+          <div class="info-item">
+            <span class="info-base">Octal (8)</span>
+            <span class="info-desc">Uses digits 0-7</span>
+          </div>
+          <div class="info-item">
+            <span class="info-base">Decimal (10)</span>
+            <span class="info-desc">Uses digits 0-9</span>
+          </div>
+          <div class="info-item">
+            <span class="info-base">Hexadecimal (16)</span>
+            <span class="info-desc">Uses digits 0-9, A-F</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-container">
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+        </div>
+        <div class="loading-text">
+          <h3 class="loading-title">Let's convert</h3>
+          <p class="loading-subtitle" id="loading-subtitle"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
